@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnatoLearn | Anatomy Learning Platform</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="dashboard">
+        <span class="brand-mark">A</span>
+        <span>AnatoLearn<small>ANATOMY LEARNING</small></span>
+      </a>
+      <p class="nav-label">LEARNING</p>
+      <nav>
+        <button class="nav-link active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="flashcards"><span>▤</span> Flashcards</button>
+        <button class="nav-link" data-view="quiz"><span>✓</span> Practice quiz</button>
+        <button class="nav-link" data-view="identify"><span>◎</span> Identification</button>
+        <button class="nav-link" data-view="progress"><span>▥</span> My progress</button>
+      </nav>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Small steps add up.</strong>
+        <p>Build your anatomy knowledge one concept at a time.</p>
+      </div>
+      <div class="sidebar-footer">A simple space to study smarter.</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="date-label">YOUR STUDY SPACE</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="profile"><span class="profile-dot">S</span><span>Student</span></div>
+      </header>
+
+      <section class="view active" id="dashboard-view">
+        <div class="welcome-panel">
+          <div>
+            <p class="eyebrow light">WELCOME TO ANATOLEARN</p>
+            <h2>Understand the human body,<br>one structure at a time.</h2>
+            <p>Review key concepts, test your knowledge, and keep track of your progress.</p>
+            <button class="button button-light" data-go="flashcards">Start studying <span>→</span></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="body-symbol">✳</div><span class="art-dot dot-one"></span><span class="art-dot dot-two"></span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR OVERVIEW</p><h2>Learning progress</h2></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">▤</span><p>Available flashcards</p><strong id="card-count">—</strong><small>Ready for review</small></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><p>Quiz attempts</p><strong id="attempt-count">0</strong><small>Completed practice quizzes</small></article>
+          <article class="stat-card"><span class="stat-icon peach">↗</span><p>Average score</p><strong id="average-score">0%</strong><small>Across all attempts</small></article>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">CHOOSE A METHOD</p><h2>Continue learning</h2></div></div>
+        <div class="learning-grid">
+          <article class="learning-card"><div class="card-symbol blue">▤</div><h3>Flashcards</h3><p>Strengthen your memory with quick question-and-answer cards.</p><button class="text-button" data-go="flashcards">Explore flashcards →</button></article>
+          <article class="learning-card"><div class="card-symbol green">✓</div><h3>Practice quiz</h3><p>Check your understanding with multiple-choice questions.</p><button class="text-button" data-go="quiz">Take a quiz →</button></article>
+          <article class="learning-card"><div class="card-symbol peach">◎</div><h3>Identification</h3><p>Practise recalling anatomical structures from clues.</p><button class="text-button" data-go="identify">Start practice →</button></article>
+        </div>
+      </section>
+
+      <section class="view" id="flashcards-view">
+        <div class="intro-row"><div><p class="eyebrow">ACTIVE RECALL</p><h2>Flashcards</h2><p class="muted">Try to recall the answer before flipping the card.</p></div><span class="pill" id="flash-category">All topics</span></div>
+        <div class="flashcard-area">
+          <div class="flash-meta"><span id="flash-counter">Card 1 of 1</span><span>CLICK CARD TO FLIP</span></div>
+          <button class="flashcard" id="flashcard" aria-label="Flip flashcard">
+            <span class="flash-side-label" id="flash-side-label">QUESTION</span>
+            <strong id="flash-front">Loading flashcards…</strong>
+            <span class="flash-hint" id="flash-hint">Click to reveal the answer</span>
+          </button>
+          <div class="flash-controls"><button class="button button-outline" id="previous-card">← Previous</button><button class="button button-primary" id="next-card">Next card →</button></div>
+          <div class="progress-track"><div id="flash-progress"></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="quiz-view">
+        <div class="intro-row"><div><p class="eyebrow">TEST YOUR KNOWLEDGE</p><h2>Practice quiz</h2><p class="muted">Choose the best answer for each question.</p></div><span class="pill">General anatomy</span></div>
+        <div id="quiz-container" class="quiz-panel">
+          <div class="loading">Loading questions…</div>
+        </div>
+      </section>
+
+      <section class="view" id="identify-view">
+        <div class="intro-row"><div><p class="eyebrow">RECALL THE STRUCTURE</p><h2>Identification practice</h2><p class="muted">Use each clue to name the anatomical structure.</p></div><span class="pill">Quick practice</span></div>
+        <div class="identify-panel">
+          <div class="identify-number" id="identify-number">01 / 03</div>
+          <p class="eyebrow">WHAT AM I?</p>
+          <h2 id="identify-prompt">Loading prompt…</h2>
+          <button class="text-button" id="show-hint">Need a hint?</button>
+          <p class="hint-text hidden" id="identify-hint"></p>
+          <form id="identify-form"><label for="identify-answer">Your answer</label><input id="identify-answer" autocomplete="off" placeholder="Type the anatomical structure…" required><button class="button button-primary" type="submit">Check answer</button></form>
+          <div id="identify-feedback" class="feedback hidden" aria-live="polite"></div>
+          <button class="button button-outline hidden" id="next-identify">Next structure →</button>
+        </div>
+      </section>
+
+      <section class="view" id="progress-view">
+        <div class="intro-row"><div><p class="eyebrow">YOUR LEARNING JOURNEY</p><h2>My progress</h2><p class="muted">Your quiz results are saved on this device.</p></div></div>
+        <div class="stats-grid progress-stats">
+          <article class="stat-card"><p>Total attempts</p><strong id="progress-attempts">0</strong><small>Quizzes completed</small></article>
+          <article class="stat-card"><p>Average score</p><strong id="progress-average">0%</strong><small>Across all attempts</small></article>
+          <article class="stat-card"><p>Best score</p><strong id="progress-best">0%</strong><small>Your personal best</small></article>
+        </div>
+        <div class="history-panel"><h3>Recent quiz attempts</h3><div id="attempt-history" class="history-list"><p class="muted">No quiz attempts yet. Complete a quiz to see your results here.</p></div></div>
+      </section>
+
+      <footer class="page-footer">AnatoLearn · Built for learning human anatomy</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
